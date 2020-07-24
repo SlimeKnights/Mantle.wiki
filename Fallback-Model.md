@@ -13,3 +13,31 @@ The fallback model loader is used to load the first model with a valid loader fr
       * `fallback_mod_id` (*string*): Required mod ID to use this model. If unset, defaults to the namespace from `loader`. If `loader` is unset, model always loads.
       * *All keys from the relevant loader*
 
+### Example
+
+The following JSON produces a [[connected model]] if Tinkers Construct is loaded, and a vanilla model otherwise. Note that if `fallback_mod_id` was not specified, the dependency for the first model would be Mantle.
+
+```json
+{
+  "loader": "mantle:fallback",
+  "models": [
+    {
+      "fallback_mod_id": "tconstruct",
+      "loader": "mantle:connected",
+      "parent": "block/cube_all",
+      "textures": {
+        "all": "block/glass"
+      },
+      "connection": {
+        "textures": { "all": "cornerless_full" }
+      }
+    },
+    {
+      "parent": "block/cube_all",
+      "textures": {
+        "all": "block/glass"
+      }
+    }
+  ]
+}
+```

@@ -1,4 +1,4 @@
-This page details the Mantle [connected model loader](https://github.com/SlimeKnights/Mantle/blob/1.16/src/main/java/slimeknights/mantle/client/model/connected/ConnectedModel.java).
+This page details the Mantle [connected model loader](https://github.com/SlimeKnights/Mantle/blob/1.16/src/main/java/slimeknights/mantle/client/model/connected/ConnectedModel.java), registered as `mantle:connected`.
 
 ## Loader
 

@@ -54,7 +54,7 @@ Additional connection predicates can be registered by mods using [`ConnectedMode
 The following JSON:
 ```json
 {
-  "loader": "tconstruct:connected",
+  "loader": "mantle:connected",
   "parent": "block/cube_all",
   "textures": {
     "all": "tconstruct:block/clear_glass",

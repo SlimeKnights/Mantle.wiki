@@ -56,7 +56,7 @@ Lists all tags for the targeted object.
 
 **Syntax:**
 ```
-/mantle tags_for held <type>
+/mantle tags_for targeted <type>
 ```
 
 `<type>` can be one of 2 values:

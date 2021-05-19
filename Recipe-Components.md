@@ -15,92 +15,145 @@ This page describes additional common JSON recipe features that Mantle supports.
 
 
 ## Ingredient
-Vanilla recipe input. Can be either an item stack or a tag.
+Vanilla recipe input. Can be either an item stack or a tag, or additional custom types added by mods. Mantle adds a few custom ingredient types that work in any recipes with ingredient support.
 
-## FluidIngredient
-A fluid recipe input. The input can be an array of both types and tags.
+### `mantle:intersection`
+
+Ingredient that matches anything matched by all the contained ingredients.
+
+#### Keys
+
+* `type` (string): Always `mantle:intersection`
+* `ingredients` (array): List of [Ingredients](#ingredient). For a result to match, it must match all contained ingredients
+
+### `mantle:without`
+
+Ingredient that matches anything in the first ingredient that is not in the second.
+
+#### Keys
+
+* `type` (string): Always `mantle:without`
+* `base` ([Ingredient](#ingredient)): The main ingredient to match. Anything matching this ingredient but not matching `without` is valid.
+* `without` ([Ingredient](#ingredient)): Ingredient to exclude.
+
+## [FluidIngredient](/SlimeKnights/Mantle/blob/1.16/src/main/java/slimeknights/mantle/recipe/FluidIngredient.java)
+
+A fluid recipe input. The input can be either an object, or an array of fluid ingredient objects.
 ### Keys
-`name`: The fluid's full name.  
-`tag`: Forge tag. Used when the recipe can have multiple possible inputs.  
-`amount`: Integer. The fluid amount in millibuckets.  
+* `name` (string): The fluid's registry name. Cannot be used alongside `tag` 
+* `tag` (string): Fluid tag to match. Cannot be used alongside `name`
+* `amount`: Integer. The fluid amount in millibuckets.  
+
 ### Examples
-    "fluid": {
-      "name": "tconstruct:molten_gold",
-      "amount": 144
-    }
+```json
+"fluid": {
+  "name": "tconstruct:molten_gold",
+  "amount": 144
+}
+```
+```json
+"fluid": [
+  {
+    "name": "minecraft:water",
+    "amount": 1000
+  },
+  {
+    "tag": "forge:fluids/steam",
+    "amount": 1000
+  }
+]
+```
 
-    "fluid": [
-      {
-        "name": "minecraft:water",
-        "amount": 1000
-      },
-      {
-        "tag": "forge:fluids/steam",
-        "amount": 1000
-      }
-    ]
+## [EntityIngredient](/SlimeKnights/Mantle/blob/1.16/src/main/java/slimeknights/mantle/recipe/EntityIngredient.java)
+An entity. Used for entity melting.  The input can be either an object, or an array of entity ingredient objects.
 
-
-## EntityIngredient
-An entity. Used for entity melting. The input can be an array of both types and tags.
 ### Keys
-`type`: Full entity type.  
-`tag`: Forge entity tag.  
-`types`: An array of entity types.  
+
+Any of these three keys can be set, but no more than one.
+
+* `type`: Registry name of the entity type.
+* `types`: An array of entity type registry names. 
+* `tag`: Entity type tag.
+
 ### Example
+```json
+"entity": {
+  "type": "minecraft:creeper"
+}
+```
 
-    "entity": {
-      "type": "minecraft:creeper"
-    }
+```json
+"entity": [
+  {
+    "tag": "minecraft:skeletons"
+  },
+  {
+    "type": "minecraft:skeleton_horse"
+  }
+]
+```
+```json
+"entity": {
+  "types": [
+    "minecraft:villager",
+    "minecraft:wandering_trader"
+  ]
+}
+```
 
-    "entity": [
-      {
-        "tag": "minecraft:skeletons"
-      },
-      {
-        "type": "minecraft:skeleton_horse"
-      }
-    ]
-
-    "entity": {
-      "types": [
-        "minecraft:villager",
-        "minecraft:wandering_trader"
-      ]
-    }
-
-## SizedIngredient
+## [SizedIngredient](/SlimeKnights/Mantle/blob/1.16/src/main/java/slimeknights/mantle/recipe/SizedIngredient.java)
 Similar to [Ingredient](#ingredient), but needs at least `amount_needed` of the ingredient to be present.
+
 ### Keys
-`ingredient`: [Ingredient](#ingredient). Optional, if missing, the whole object is considered an ingredient. The item to be used.  
-`amount_needed `: Integer. Defaults to 1. The amount of `ingredient` needed for the recipe.  
+* `ingredient` ([Ingredient](#ingredient)): Optional, if missing, the whole object is considered an ingredient. Determines the matched ingredient
+* `amount_needed` (integer): Defaults to 1. The amount of `ingredient` needed for the recipe.  
 ### Examples
-    {
-      "item": "tconstruct:reinforcement"
-    }
+```json
+{
+  "item": "tconstruct:iron_reinforcement"
+}
+```
+```json
+{
+  "ingredient": {
+    "item": "tconstruct:bone_hurting_nugget"
+  },
+  "amount_needed": 9
+}
+```
 
-    {
-      "ingredient": {
-        "item": "tconstruct:bone_hurting_nugget"
-      },
-      "amount_needed": 9
-    }
+## [ItemOutput](/SlimeKnights/Mantle/blob/1.16/src/main/java/slimeknights/mantle/recipe/ItemOutput.java)
 
-## ItemOutput
-Used for recipe outputs where the exact item output could be irrelevant, like ingot casting.  
+Used for recipe outputs to allow crafting a result from a tag, used for better mod support.
+
 ### Keys
-`tag`: Forge tag. Used when the recipe can have any possible tagged output.  
-`count`: Integer. Defaults to 1. The item count.  
-`nbt`: NBT for the item.
+* `item`: Item registry name. Used for a strict item output. Cannot be used alongside `tag`
+* `tag`: Forge tag. Result will be the highest priority item in the tag, as determined by Mantle's config. Cannot be used alongside `item`
+* `count`: Integer. Defaults to 1. The item count.  
+* `nbt`: NBT for the item. Only available if `item` is set
+
 ### Example
-    "result": {
-      "tag": "forge:ingots/invar"
-    }
+
+Return the highest priority invar ingot:
+```json
+"result": {
+  "tag": "forge:ingots/invar"
+}
+```
+Return the Tinkers' Construct copper ingot:
+```json
+"result": {
+  "item": "tconstruct:copper_ingot"
+}
+```
 
 ## FluidStack
-Similar to [FluidIngredient](#fluidingredient), but cannot take a tag (the fluid must be exact).
+Similar to [FluidIngredient](#fluidingredient), but cannot take a tag (the fluid must be exact). Not added by Mantle, but Mantle adds serializing and deserializing support in [RecipeHelper](/SlimeKnights/Mantle/blob/1.16/src/main/java/slimeknights/mantle/recipe/RecipeHelper.java).
+
 ### Example
-    "result": {
-      "fluid": "tconstruct:molten_electrum",
-      "amount": 288
-    }
+```json
+"result": {
+  "fluid": "tconstruct:molten_electrum",
+  "amount": 288
+}
+```

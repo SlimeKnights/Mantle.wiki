@@ -70,9 +70,9 @@ An entity. Used for entity melting. The input can be an array of both types and 
     }
 
 ## SizedIngredient
-Similar to [[Ingredient|Common-JSON-Value-Types#ingredient]], but needs at least `amount_needed` of the ingredient to be present.
+Similar to [Ingredient](#ingredient), but needs at least `amount_needed` of the ingredient to be present.
 ### Keys
-`ingredient`: [[Ingredient|Common-JSON-Value-Types#ingredient]]. Optional, if missing, the whole object is considered an ingredient. The item to be used.  
+`ingredient`: [Ingredient](#ingredient). Optional, if missing, the whole object is considered an ingredient. The item to be used.  
 `amount_needed `: Integer. Defaults to 1. The amount of `ingredient` needed for the recipe.  
 ### Examples
     {
@@ -98,20 +98,9 @@ Used for recipe outputs where the exact item output could be irrelevant, like in
     }
 
 ## FluidStack
-Similar to [[FluidIngredient|Common-JSON-Value-Types#fluidingredient]], but cannot take a tag (the fluid must be exact).
+Similar to [FluidIngredient](#fluidingredient), but cannot take a tag (the fluid must be exact).
 ### Example
     "result": {
       "fluid": "tconstruct:molten_electrum",
       "amount": 288
-    }
-
-## ModifierEntry
-Full name and level of a modifier to be added.  
-### Keys
-`name`: Full modifier name.  
-`level`: Integer. Defaults to 1. The level of the modifier to be added.  
-### Example
-    {
-      "name": "tconstruct:silky",
-      "level": 1
     }

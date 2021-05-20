@@ -91,3 +91,14 @@ Searches all loaded datapacks for all tag JSON and adds them to `<gameDirectory>
 
 * `<type>`: Tag type, for example `minecraft:item` or `minecraft:potion`. If left out, all types are dumped. 
 
+## Dump All Tags
+
+Searches all loaded datapacks for all enabled [global loot modifiers](https://mcforge.readthedocs.io/en/latest/items/globallootmodifiers/) and either logs or saves them.
+
+**Syntax:**
+```
+/mantle dump_loot_modifiers (log|save)
+```
+
+If the second argument is `log`, logs the result to the console. If the second argument is `save, saves them to a json file in `<gameDirectory>/mantle_data_dump`. The link in the output of save is clickable.
+

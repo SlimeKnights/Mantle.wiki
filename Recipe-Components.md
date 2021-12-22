@@ -4,6 +4,7 @@ This page describes additional common JSON recipe features that Mantle supports.
   <thead><th>Table of Contents</th></thead>
   <tbody><td>
 
+* [ResourceLocation](#resourcelocation)
 * [Ingredient](#ingredient)
     * [Fluid Container](#fluid-container)
     * [Intersection](#intersection)
@@ -16,6 +17,9 @@ This page describes additional common JSON recipe features that Mantle supports.
 </td>
 </table>
 
+## ResourceLocation
+
+String representing the registry name of an object in the game. Format is always `<domain>:<name>`, where `<domain>` typically represents a mod or datapack ID, and `<name>` is the specific name for this object. Valid characters are any lowercase letter, any number, `-`, `_`, and `/`. A single `:` is allowed between the domain and name.
 
 ## Ingredient
 Vanilla recipe input. Can be either an item stack or a tag, or additional custom types added by mods. Mantle adds a few custom ingredient types that work in any recipes with ingredient support.
@@ -27,7 +31,7 @@ Ingredient that matches a fluid container containing exactly a specified fluid a
 #### Keys
 
 * `type` (string): Always `mantle:fluid_container`
-* `fluid` ([FluidIngredient](#fluidingredient): Fluid to match. Must be an exact match
+* `fluid` ([FluidIngredient](#fluidingredient)): Fluid to match. Must be an exact match
 * `display` (Ingredient): Ingredient to display items in recipe views such as JEI. Typically a good idea to find a container which holds the desired amount of fluid.
 
 ### Intersection

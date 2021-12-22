@@ -17,3 +17,4 @@ Recipe to craft a retexturable item, copying the variant texture to the block.
 
 * `texture` (Ingredient): Texture ingredient
 * `match_all` (boolean): If false, the first input matching `texture` will be chosen for the result texture. If true, and all inputs that match `texture` are the same item, that item is used for the texture. If any mismatch, the block will be given no texture.
+* *All keys from `crafting_shaped`*

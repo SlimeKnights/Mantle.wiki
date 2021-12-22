@@ -5,6 +5,9 @@ This page describes additional common JSON recipe features that Mantle supports.
   <tbody><td>
 
 * [Ingredient](#ingredient)
+    * [Fluid Container](#fluid-container)
+    * [Intersection](#intersection)
+    * [Without](#without)
 * [FluidIngredient](#fluidingredient)
 * [EntityIngredient](#entityingredient)
 * [SizedIngredient](#sizedingredient)
@@ -17,7 +20,17 @@ This page describes additional common JSON recipe features that Mantle supports.
 ## Ingredient
 Vanilla recipe input. Can be either an item stack or a tag, or additional custom types added by mods. Mantle adds a few custom ingredient types that work in any recipes with ingredient support.
 
-### `mantle:intersection`
+### Fluid Container
+
+Ingredient that matches a fluid container containing exactly a specified fluid amount. This ingredient also requires that emptying the container is the same as the result of `ItemStack::getContainerItem` as there is no API in Forge for an ingredient to specify what it does when drained.
+
+#### Keys
+
+* `type` (string): Always `mantle:fluid_container`
+* `fluid` ([FluidIngredient](#fluidingredient): Fluid to match. Must be an exact match
+* `display` (Ingredient): Ingredient to display items in recipe views such as JEI. Typically a good idea to find a container which holds the desired amount of fluid.
+
+### Intersection
 
 Ingredient that matches anything matched by all the contained ingredients.
 
@@ -26,7 +39,7 @@ Ingredient that matches anything matched by all the contained ingredients.
 * `type` (string): Always `mantle:intersection`
 * `ingredients` (array): List of [Ingredients](#ingredient). For a result to match, it must match all contained ingredients
 
-### `mantle:without`
+### Without
 
 Ingredient that matches anything in the first ingredient that is not in the second.
 

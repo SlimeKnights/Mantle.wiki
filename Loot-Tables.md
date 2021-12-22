@@ -10,7 +10,7 @@ Variation on the vanilla `minecraft:block_state_property` condition that takes a
 
 #### Keys
 
-* `tag` ([[ResourceLocation|JSON Elements#ResourceLocation]]): Block tag ID. The relevant block to the loot table must be in this tag to pass
+* `tag` ([[ResourceLocation|Recipe Components#ResourceLocation]]): Block tag ID. The relevant block to the loot table must be in this tag to pass
 * `properties` (JsonObject): Map of property name to values. The block must have all specified properties and the properties must match the corresponding value for the condition to pass. If unset, does not check properties.
 
 ## Functions
@@ -23,4 +23,4 @@ Fills a fluid container item stack using the forge `IFluidHandler` capability. I
 
 #### Keys
 
-* `fluid` ([[FluidStack|JSON Elements#FluidStack]]): Fluid to add to the item
+* `fluid` ([[FluidStack|Recipe Components#FluidStack]]): Fluid to add to the item

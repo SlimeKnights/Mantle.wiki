@@ -59,15 +59,18 @@ A fluid recipe input. The input can be either an object, or an array of fluid in
 ### Keys
 * `name` (string): The fluid's registry name. Cannot be used alongside `tag` 
 * `tag` (string): Fluid tag to match. Cannot be used alongside `name`
-* `amount`: Integer. The fluid amount in millibuckets.  
+* `amount` (integer): The fluid amount in millibuckets.  
 
 ### Examples
+
+Matches 144mb of molten gold from Tinkers' Construct:
 ```json
 "fluid": {
   "name": "tconstruct:molten_gold",
   "amount": 144
 }
 ```
+Matches 1000mb of water from Minecraft or 500mb of any fluid tagged as steam:
 ```json
 "fluid": [
   {
@@ -75,8 +78,8 @@ A fluid recipe input. The input can be either an object, or an array of fluid in
     "amount": 1000
   },
   {
-    "tag": "forge:fluids/steam",
-    "amount": 1000
+    "tag": "forge:steam",
+    "amount": 500
   }
 ]
 ```
@@ -93,11 +96,16 @@ Any of these three keys can be set, but no more than one.
 * `tag`: Entity type tag.
 
 ### Example
+
+Matches the creeper entity
+
 ```json
 "entity": {
   "type": "minecraft:creeper"
 }
 ```
+
+Matches any entity tagged as skeletons or the skeleton horse:
 
 ```json
 "entity": [
@@ -109,6 +117,8 @@ Any of these three keys can be set, but no more than one.
   }
 ]
 ```
+
+Matches villagers or wandering traders:
 ```json
 "entity": {
   "types": [
@@ -125,15 +135,19 @@ Similar to [Ingredient](#ingredient), but needs at least `amount_needed` of the 
 * `ingredient` ([Ingredient](#ingredient)): Optional, if missing, the whole object is considered an ingredient. Determines the matched ingredient
 * `amount_needed` (integer): Defaults to 1. The amount of `ingredient` needed for the recipe.  
 ### Examples
+
+Matches a single iron reinforcement from Tinkers' Construct:
 ```json
 {
   "item": "tconstruct:iron_reinforcement"
 }
 ```
+
+Matches 9 or more cobalt nuggets from Tinkers' Construct:
 ```json
 {
   "ingredient": {
-    "item": "tconstruct:bone_hurting_nugget"
+    "item": "tconstruct:cobalt_nugget"
   },
   "amount_needed": 9
 }
